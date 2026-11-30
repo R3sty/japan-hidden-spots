@@ -2,6 +2,9 @@ const express = require("express"); //holds the Express module that we imported 
 const app = express(); //express() calls the function exported by the Express module. app holds the Express application instance created by calling express().
 const PORT = process.env.PORT || 3000;
 const pool = require("../db/pool");
+const spotRoutes = require("../routes/spotRoutes"); //import routes from spotRoutes
+
+app.use("/api/spots", spotRoutes); //mounting the router. Express will now direct requests beginning with /api/spots to spots router
 
 app.get("/api/health", async (req, res) => {
   try {
