@@ -4,6 +4,8 @@ const PORT = process.env.PORT || 3000;
 const pool = require("../db/pool");
 const spotRoutes = require("../routes/spotRoutes"); //import routes from spotRoutes
 
+app.use(express.json());
+
 app.use("/api/spots", spotRoutes); //mounting the router. Express will now direct requests beginning with /api/spots to spots router
 
 app.get("/api/health", async (req, res) => {

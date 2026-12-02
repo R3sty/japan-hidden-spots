@@ -29,4 +29,52 @@ router.get("/:id", async (req, res) => {
   }
 });
 
+router.post("/", async (req, res) => {
+  const { spot_name, prefecture, category } = req.body;
+  const allowedCategories = ["restaurant", "food_stall", "sightseeing"];
+  const userId = 1;
+  const description = req.body.description;
+
+  if (
+    typeof spot_name !== "string" ||
+    typeof prefecture !== "string" ||
+    spot_name.trim() === "" ||
+    prefecture.trim() === ""
+  ) {
+    return res.status(400).json({ error: "Invalid fields" });
+  }
+
+  if (
+    typeof category !== "string" ||
+    !allowedCategories.includes(category.trim())
+  ) {
+    return res.status(400).json({ error: "Invalid category" });
+  }
+
+  if (
+    description !== undefined &&
+    description !== null &&
+    typeof description !== "string"
+  ) {
+    return res.status(400).json({ error: "Invalid description" });
+  }
+
+  const cleanDescription =
+    description && description.trim() ? description.trim() : null;
+  const cleanSpotName = spot_name.trim();
+  const cleanPrefecture = prefecture.trim();
+  const cleanCategory = category.trim();
+
+  try {
+    const result = await pool.query(
+      "INSERT INTO spots (user_id, spot_name, prefecture, category, description) VALUES ($1, $2, $3, $4, $5) RETURNING *",
+      [userId, cleanSpotName, cleanPrefecture, cleanCategory, cleanDescription],
+    );
+    return res.status(201).json(result.rows[0]);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ error: "Internal Server Error" });
+  }
+});
+
 module.exports = router; //export routes
