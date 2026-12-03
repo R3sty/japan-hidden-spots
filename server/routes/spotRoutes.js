@@ -77,4 +77,73 @@ router.post("/", async (req, res) => {
   }
 });
 
+router.patch("/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const existingResult = await pool.query(
+      "SELECT * FROM spots WHERE spot_id = $1",
+      [id],
+    );
+
+    if (existingResult.rows.length === 0) {
+      return res.status(404).json({ error: "Spot not found" });
+    }
+
+    const existingSpot = existingResult.rows[0];
+
+    const { spot_name, prefecture, category, description } = req.body;
+    const updatedSpotName = spot_name ?? existingSpot.spot_name;
+    const updatedPrefecture = prefecture ?? existingSpot.prefecture;
+    const updatedCategory = category ?? existingSpot.category;
+    const updatedDescription = description ?? existingSpot.description;
+
+    if (
+      spot_name !== undefined &&
+      (typeof spot_name !== "string" || spot_name.trim() === "")
+    ) {
+      return res.status(400).json({ error: "Invalid spot name" });
+    }
+
+    if (
+      prefecture !== undefined &&
+      (typeof prefecture !== "string" || prefecture.trim() === "")
+    ) {
+      return res.status(400).json({ error: "Invalid prefecture" });
+    }
+
+    const allowedCategories = ["restaurant", "food_stall", "sightseeing"];
+    if (
+      category !== undefined &&
+      (typeof category !== "string" ||
+        !allowedCategories.includes(category.trim()))
+    ) {
+      return res.status(400).json({ error: "Invalid category" });
+    }
+
+    if (
+      description !== undefined &&
+      description !== null &&
+      typeof description !== "string"
+    ) {
+      return res.status(400).json({ error: "Invalid description" });
+    }
+
+    const cleanSpotName = updatedSpotName.trim();
+    const cleanPrefecture = updatedPrefecture.trim();
+    const cleanCategory = updatedCategory.trim();
+    const cleanDescription =
+      updatedDescription === null ? null : updatedDescription.trim();
+
+    const result = await pool.query(
+      "UPDATE spots SET (spot_name, prefecture, category, description) = ($1, $2, $3, $4) WHERE spot_id = $5 RETURNING *",
+      [cleanSpotName, cleanPrefecture, cleanCategory, cleanDescription, id],
+    );
+
+    return res.status(200).json(result.rows[0]);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ error: "Internal Server Error" });
+  }
+});
+
 module.exports = router; //export routes
