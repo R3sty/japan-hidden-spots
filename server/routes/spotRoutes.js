@@ -15,6 +15,11 @@ router.get("/", async (req, res) => {
 router.get("/:id", async (req, res) => {
   try {
     const { id } = req.params;
+
+    if (!Number.isInteger(Number(id))) {
+      return res.status(400).json({ error: "Invalid ID" });
+    }
+
     const result = await pool.query("SELECT * FROM spots WHERE spot_id = $1", [
       id,
     ]);
@@ -80,6 +85,11 @@ router.post("/", async (req, res) => {
 router.patch("/:id", async (req, res) => {
   try {
     const { id } = req.params;
+
+    if (!Number.isInteger(Number(id))) {
+      return res.status(400).json({ error: "Invalid ID" });
+    }
+
     const existingResult = await pool.query(
       "SELECT * FROM spots WHERE spot_id = $1",
       [id],
@@ -149,6 +159,11 @@ router.patch("/:id", async (req, res) => {
 router.delete("/:id", async (req, res) => {
   try {
     const { id } = req.params;
+
+    if (!Number.isInteger(Number(id))) {
+      return res.status(400).json({ error: "Invalid ID" });
+    }
+
     const deleteSpot = await pool.query(
       "DELETE FROM spots WHERE spot_id = $1 RETURNING *",
       [id],
