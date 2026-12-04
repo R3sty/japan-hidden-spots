@@ -2,9 +2,13 @@ const express = require("express");
 const router = express.Router();
 const pool = require("../db/pool");
 
+const allowedCategories = ["restaurant", "food_stall", "sightseeing"];
+
 router.get("/", async (req, res) => {
   try {
-    const result = await pool.query("SELECT * FROM spots");
+    const result = await pool.query(
+      "SELECT * FROM spots ORDER BY created_at DESC",
+    );
     return res.json(result.rows);
   } catch (error) {
     console.error(error);
@@ -36,7 +40,7 @@ router.get("/:id", async (req, res) => {
 
 router.post("/", async (req, res) => {
   const { spot_name, prefecture, category } = req.body;
-  const allowedCategories = ["restaurant", "food_stall", "sightseeing"];
+  // TODO: use logged-in user (Sprint 3)
   const userId = 1;
   const description = req.body.description;
 
@@ -121,7 +125,6 @@ router.patch("/:id", async (req, res) => {
       return res.status(400).json({ error: "Invalid prefecture" });
     }
 
-    const allowedCategories = ["restaurant", "food_stall", "sightseeing"];
     if (
       category !== undefined &&
       (typeof category !== "string" ||
