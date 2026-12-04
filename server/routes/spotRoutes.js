@@ -146,4 +146,23 @@ router.patch("/:id", async (req, res) => {
   }
 });
 
+router.delete("/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const deleteSpot = await pool.query(
+      "DELETE FROM spots WHERE spot_id = $1 RETURNING *",
+      [id],
+    );
+
+    if (deleteSpot.rows.length === 0) {
+      return res.status(404).json({ error: "Spot not found" });
+    }
+
+    return res.status(200).json(deleteSpot.rows[0]);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ error: "Internal Server Error" });
+  }
+});
+
 module.exports = router; //export routes
