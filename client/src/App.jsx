@@ -1,26 +1,14 @@
-import Header from "./components/Header.jsx";
+import Header from "./components/Header";
 import Footer from "./components/Footer";
 
 function App() {
   return (
-    <>
+    <div className="min-h-screen flex flex-col">
       <Header />
-      <main></main>
+      <main className="flex-1"></main>
       <Footer />
-    </>
+    </div>
   );
 }
 
 export default App;
-
-/**
- Tailwind class	Purpose
-  min-h-screen =	Minimum height of the screen
-  flex	Enables = Flexbox
-  items-center =	Centers vertically
-  justify-center =	Centers horizontally
-  bg-slate-900 =	Dark background
-  text-4xl =	Large text
-  font-bold =	Bold text
-  text-white =	White text
- */
