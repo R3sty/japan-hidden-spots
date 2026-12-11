@@ -1,7 +1,7 @@
 export default function Header() {
   return (
     <header className="w-full border-b border-[#737373] md:h-33.25">
-      <div className="max-w-7xl mx-auto h-16 md:h-full px-4 flex items-center justify-between">
+      <div className="max-w-7xl 2xl:max-w-500 mx-auto h-16 md:h-full px-4 flex items-center justify-between">
         <a href="/" className="flex items-center gap-2 ml-5 lg:ml-40">
           <span className="w-7 h-7 rounded-full border border-red-500 bg-red-400 shrink-0"></span>
           <span className="text-base font-bold">Hidden Spots</span>

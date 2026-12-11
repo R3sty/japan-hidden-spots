@@ -7,7 +7,9 @@ function App() {
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
-        <SpotList />
+        <div className="max-w-[1800px] mx-auto">
+          <SpotList />
+        </div>
       </main>
       <Footer />
     </div>
