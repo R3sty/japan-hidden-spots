@@ -1,3 +1,5 @@
+import hamburgerIcon from "../assets/hamburgerIcon.svg";
+
 export default function Header() {
   return (
     <header className="w-full border-b border-[#737373] md:h-33.25">
@@ -7,10 +9,7 @@ export default function Header() {
           <span className="text-base font-bold">Hidden Spots</span>
         </a>
         <button className="cursor-pointer mr-5 lg:hidden">
-          <img
-            src="/src/assets/hamburgericon.svg"
-            alt="mobile hamburger icon"
-          />
+          <img src={hamburgerIcon} alt="mobile hamburger icon" />
         </button>
         <nav className="hidden lg:flex items-center gap-8 lg:mr-40 shrink-0">
           <a href="">Spots</a>

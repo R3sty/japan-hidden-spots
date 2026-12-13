@@ -6,7 +6,7 @@ export default function Footer() {
         <span>·</span>
         <a href="">Add spot</a>
         <span>·</span>
-        <a href="">My spot</a>
+        <a href="">My spots</a>
       </nav>
       <p className="text-gray-600 text-sm">&copy; Japan Hidden Spots</p>
     </footer>
