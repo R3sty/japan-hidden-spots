@@ -16,7 +16,6 @@ export default function SpotCard({ spot }) {
         <h2 className="font-bold">{spot.spot_name}</h2>
         <div className="flex items-center gap-1.5">
           <span>{spot.prefecture}</span>
-          <span>·</span>
         </div>
       </div>
     </div>
