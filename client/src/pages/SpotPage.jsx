@@ -16,6 +16,7 @@ export default function SpotPage() {
     async function fetchSpotPage() {
       try {
         setLoading(true);
+        setError(null);
         const response = await fetch(`/api/spots/${id}`);
         if (response.status === 404) {
           throw new Error("Spot Not Found");
