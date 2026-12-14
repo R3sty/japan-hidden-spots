@@ -13,7 +13,7 @@ export default function Header() {
           <img src={hamburgerIcon} alt="mobile hamburger icon" />
         </button>
         <nav className="hidden lg:flex items-center gap-8 lg:mr-40 shrink-0">
-          <Link to="">Spots</Link>
+          <Link to="/">Spots</Link>
           <Link to="">Add spot</Link>
           <Link to="">My spots</Link>
           <a

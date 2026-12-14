@@ -8,7 +8,6 @@ const categoryLabels = {
 
 export default function SpotPage() {
   const { id } = useParams();
-  console.log("Fetching spot", id);
   const [spotPage, setSpotPage] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -16,6 +15,7 @@ export default function SpotPage() {
   useEffect(() => {
     async function fetchSpotPage() {
       try {
+        setLoading(true);
         const response = await fetch(`/api/spots/${id}`);
         if (response.status === 404) {
           throw new Error("Spot Not Found");
