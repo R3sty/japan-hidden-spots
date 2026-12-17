@@ -52,7 +52,10 @@ export default function SpotForm() {
         placeholder="What makes it special"
         className={inputStyles}
       />
-      <button className="w-83.75 h-10.5 inline-flex items-center justify-center bg-red-400 p-2.5 rounded-md text-white cursor-pointer mx-auto my-5">
+      <button
+        type="submit"
+        className="w-83.75 h-10.5 inline-flex items-center justify-center bg-red-400 p-2.5 rounded-md text-white cursor-pointer mx-auto my-5"
+      >
         Save Spot
       </button>
     </form>
