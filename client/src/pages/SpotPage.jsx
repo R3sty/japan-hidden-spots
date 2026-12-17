@@ -1,10 +1,6 @@
 import { useParams } from "react-router";
 import { useEffect, useState } from "react";
-const categoryLabels = {
-  restaurant: "Restaurant",
-  food_stall: "Food Stall",
-  sightseeing: "Sightseeing",
-};
+import { categoryLabels } from "../utils/categoryLabels";
 
 export default function SpotPage() {
   const { id } = useParams();
