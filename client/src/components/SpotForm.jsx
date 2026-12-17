@@ -1,3 +1,4 @@
+import { prefectures } from "../utils/prefectures";
 const inputStyles =
   "flex items-center gap-1 rounded-lg border border-gray-300 px-2 py-1 mb-4";
 const labelStyles = "mb-2 text-sm font-medium";
@@ -18,13 +19,16 @@ export default function SpotForm() {
       <label htmlFor="prefecture" className={labelStyles}>
         Prefecture
       </label>
-      <input
-        id="prefecture"
-        name="prefecture"
-        type="text"
-        className={inputStyles}
-        placeholder="Select prefecture"
-      />
+      <select id="prefecture" name="prefecture" className={inputStyles}>
+        <option value="" disabled selected>
+          Select Prefecture
+        </option>
+        {prefectures.map((prefecture) => (
+          <option key={prefecture} value={prefecture}>
+            {prefecture}
+          </option>
+        ))}
+      </select>
       <label htmlFor="category" className={labelStyles}>
         Category
       </label>
