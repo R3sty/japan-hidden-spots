@@ -12,6 +12,7 @@ export default function SpotForm() {
     category: "",
     description: "",
   });
+  const [error, setError] = useState(null);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -19,17 +20,20 @@ export default function SpotForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setError(null);
     if (
       !form.spot_name.trim() ||
       !form.prefecture.trim() ||
       !form.category.trim()
     ) {
+      setError("Please fill in all the required fields.");
       return;
     }
   };
 
   return (
     <form className="flex flex-col" onSubmit={handleSubmit}>
+      {error && <p className="text-lg italic text-red-600">{error}</p>}
       <label htmlFor="spot_name" className={labelStyles}>
         Name
       </label>
