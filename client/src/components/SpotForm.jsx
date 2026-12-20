@@ -1,18 +1,43 @@
 import { prefectures } from "../utils/prefectures";
 import { categoryLabels } from "../utils/categoryLabels";
+import { useState } from "react";
 const inputStyles =
   "flex items-center gap-1 rounded-lg border border-gray-300 px-2 py-1 mb-4";
 const labelStyles = "mb-2 text-sm font-medium";
 
 export default function SpotForm() {
+  const [form, setForm] = useState({
+    spot_name: "",
+    prefecture: "",
+    category: "",
+    description: "",
+  });
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (
+      !form.spot_name.trim() ||
+      !form.prefecture.trim() ||
+      !form.category.trim()
+    ) {
+      return;
+    }
+  };
+
   return (
-    <form className="flex flex-col">
+    <form className="flex flex-col" onSubmit={handleSubmit}>
       <label htmlFor="spot_name" className={labelStyles}>
         Name
       </label>
       <input
         id="spot_name"
         name="spot_name"
+        value={form.spot_name}
+        onChange={handleChange}
         type="text"
         className={inputStyles}
         placeholder="Yamada Taro"
@@ -20,8 +45,14 @@ export default function SpotForm() {
       <label htmlFor="prefecture" className={labelStyles}>
         Prefecture
       </label>
-      <select id="prefecture" name="prefecture" className={inputStyles}>
-        <option value="" disabled selected>
+      <select
+        id="prefecture"
+        name="prefecture"
+        value={form.prefecture}
+        onChange={handleChange}
+        className={inputStyles}
+      >
+        <option value="" disabled>
           Select Prefecture
         </option>
         {prefectures.map((prefecture) => (
@@ -33,8 +64,14 @@ export default function SpotForm() {
       <label htmlFor="category" className={labelStyles}>
         Category
       </label>
-      <select name="category" id="category" className={inputStyles}>
-        <option value="" disabled selected>
+      <select
+        name="category"
+        id="category"
+        value={form.category}
+        onChange={handleChange}
+        className={inputStyles}
+      >
+        <option value="" disabled>
           Select Category
         </option>
         {Object.entries(categoryLabels).map(([value, label]) => (
@@ -49,6 +86,8 @@ export default function SpotForm() {
       <textarea
         name="description"
         id="description"
+        value={form.description}
+        onChange={handleChange}
         placeholder="What makes it special"
         className={inputStyles}
       />
