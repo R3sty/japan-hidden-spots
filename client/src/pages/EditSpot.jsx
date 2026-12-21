@@ -6,13 +6,14 @@ export default function EditSpot() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [spot, setSpot] = useState(null);
-  const [error, setError] = useState(null);
+  const [loadError, setLoadError] = useState(null);
+  const [saveError, setSaveError] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     async function fetchSpot() {
       try {
-        setError(null);
+        setLoadError(null);
         const response = await fetch(`/api/spots/${id}`);
         if (!response.ok) {
           const data = await response.json();
@@ -22,7 +23,7 @@ export default function EditSpot() {
         setSpot(data);
       } catch (error) {
         console.error(error);
-        setError(error.message);
+        setLoadError(error.message);
       } finally {
         setIsLoading(false);
       }
@@ -32,7 +33,7 @@ export default function EditSpot() {
 
   async function handleEditSpot(formData) {
     try {
-      setError(null);
+      setSaveError(null);
       const response = await fetch(`/api/spots/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -46,7 +47,7 @@ export default function EditSpot() {
       navigate(`/spots/${data.spot_id}`);
     } catch (error) {
       console.error(error);
-      setError(error.message);
+      setSaveError(error.message);
     }
   }
 
@@ -55,11 +56,15 @@ export default function EditSpot() {
     content = (
       <p className="text-gray-600 text-base font-medium">Loading spot...</p>
     );
-  } else if (error) {
-    content = <p className="text-lg italic text-red-600">{error}</p>;
+  } else if (loadError) {
+    content = <p className="text-lg italic text-red-600">{loadError}</p>;
   } else if (spot) {
     content = (
-      <SpotForm initialValues={spot} onSubmit={handleEditSpot} error={error} />
+      <SpotForm
+        initialValues={spot}
+        onSubmit={handleEditSpot}
+        error={saveError}
+      />
     );
   } else {
     content = (
