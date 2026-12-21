@@ -8,7 +8,7 @@ export default function EditSpot() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    async function handleEditSpot() {
+    async function fetchSpot() {
       try {
         setError(null);
         const response = await fetch(`/api/spots/${id}`);
@@ -22,7 +22,7 @@ export default function EditSpot() {
         setError(error.message);
       }
     }
-    handleEditSpot();
+    fetchSpot();
   }, [id]);
 
   return (
