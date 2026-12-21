@@ -8,12 +8,13 @@ const labelStyles = "mb-2 text-sm font-medium";
 export default function SpotForm({ initialValues, onSubmit, error }) {
   const [form, setForm] = useState(initialValues);
   const [validationError, setValidationError] = useState(null);
+  const [isSaving, setIsSaving] = useState(false);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  async function handleSubmit(e) {
     e.preventDefault();
     setValidationError(null);
     if (
@@ -24,8 +25,13 @@ export default function SpotForm({ initialValues, onSubmit, error }) {
       setValidationError("Please fill in all the required fields.");
       return;
     }
-    onSubmit(form);
-  };
+    setIsSaving(true);
+    try {
+      await onSubmit(form);
+    } finally {
+      setIsSaving(false);
+    }
+  }
 
   return (
     <form className="flex flex-col" onSubmit={handleSubmit}>
@@ -97,8 +103,9 @@ export default function SpotForm({ initialValues, onSubmit, error }) {
       <button
         type="submit"
         className="w-83.75 h-10.5 inline-flex items-center justify-center bg-red-400 p-2.5 rounded-md text-white cursor-pointer mx-auto my-5"
+        disabled={isSaving}
       >
-        Save Spot
+        {isSaving ? "Saving..." : "Save Spot"}
       </button>
     </form>
   );
