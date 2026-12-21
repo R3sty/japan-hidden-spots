@@ -1,9 +1,5 @@
 import { Link } from "react-router";
-const categoryLabels = {
-  restaurant: "Restaurant",
-  food_stall: "Food Stall",
-  sightseeing: "Sightseeing",
-};
+import { categoryLabels } from "../utils/categoryLabels";
 
 export default function SpotCard({ spot }) {
   return (
