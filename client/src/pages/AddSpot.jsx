@@ -23,7 +23,8 @@ export default function AddSpot() {
         body: JSON.stringify(formData),
       });
       if (!response.ok) {
-        throw new Error("Failed to create spot");
+        const data = await response.json();
+        throw new Error(data.error);
       }
       const data = await response.json();
       navigate(`/spots/${data.spot_id}`);

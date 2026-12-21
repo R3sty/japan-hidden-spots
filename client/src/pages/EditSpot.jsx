@@ -14,7 +14,8 @@ export default function EditSpot() {
         setError(null);
         const response = await fetch(`/api/spots/${id}`);
         if (!response.ok) {
-          throw new Error("Failed to edit spot");
+          const data = await response.json();
+          throw new Error(data.error);
         }
         const data = await response.json();
         setSpot(data);
@@ -35,7 +36,8 @@ export default function EditSpot() {
         body: JSON.stringify(formData),
       });
       if (!response.ok) {
-        throw new Error("Failed to edit spot");
+        const data = await response.json();
+        throw new Error(data.error);
       }
       const data = await response.json();
       navigate(`/spots/${data.spot_id}`);
@@ -55,6 +57,7 @@ export default function EditSpot() {
           error={error}
         />
       )}
+      {error && <p className="text-lg italic text-red-600">{error}</p>}
     </div>
   );
 }
