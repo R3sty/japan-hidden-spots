@@ -7,6 +7,7 @@ export default function EditSpot() {
   const navigate = useNavigate();
   const [spot, setSpot] = useState(null);
   const [error, setError] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     async function fetchSpot() {
@@ -22,6 +23,8 @@ export default function EditSpot() {
       } catch (error) {
         console.error(error);
         setError(error.message);
+      } finally {
+        setIsLoading(false);
       }
     }
     fetchSpot();
@@ -47,17 +50,27 @@ export default function EditSpot() {
     }
   }
 
+  let content;
+  if (isLoading) {
+    content = (
+      <p className="text-gray-600 text-base font-medium">Loading spot...</p>
+    );
+  } else if (error) {
+    content = <p className="text-lg italic text-red-600">{error}</p>;
+  } else if (spot) {
+    content = (
+      <SpotForm initialValues={spot} onSubmit={handleEditSpot} error={error} />
+    );
+  } else {
+    content = (
+      <p className="text-gray-600 text-base font-medium">Spot not found.</p>
+    );
+  }
+
   return (
     <div className="w-full flex flex-col p-4 2xl:my-15 2xl:mx-25 2xl:w-auto gap-5">
       <h1 className="text-2xl font-bold">Edit a spot</h1>
-      {spot && (
-        <SpotForm
-          initialValues={spot}
-          onSubmit={handleEditSpot}
-          error={error}
-        />
-      )}
-      {error && <p className="text-lg italic text-red-600">{error}</p>}
+      {content}
     </div>
   );
 }
