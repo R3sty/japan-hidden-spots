@@ -5,14 +5,9 @@ const inputStyles =
   "flex items-center gap-1 rounded-lg border border-gray-300 px-2 py-1 mb-4";
 const labelStyles = "mb-2 text-sm font-medium";
 
-export default function SpotForm() {
-  const [form, setForm] = useState({
-    spot_name: "",
-    prefecture: "",
-    category: "",
-    description: "",
-  });
-  const [error, setError] = useState(null);
+export default function SpotForm({ initialValues, onSubmit, error }) {
+  const [form, setForm] = useState(initialValues);
+  const [validationError, setValidationError] = useState(null);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -20,20 +15,24 @@ export default function SpotForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setError(null);
+    setValidationError(null);
     if (
       !form.spot_name.trim() ||
       !form.prefecture.trim() ||
       !form.category.trim()
     ) {
-      setError("Please fill in all the required fields.");
+      setValidationError("Please fill in all the required fields.");
       return;
     }
+    onSubmit(form);
   };
 
   return (
     <form className="flex flex-col" onSubmit={handleSubmit}>
       {error && <p className="text-lg italic text-red-600">{error}</p>}
+      {validationError && (
+        <p className="text-lg italic text-red-600">{validationError}</p>
+      )}
       <label htmlFor="spot_name" className={labelStyles}>
         Name
       </label>
