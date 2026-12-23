@@ -20,7 +20,7 @@ export default function EditSpot() {
           throw new Error(data.error);
         }
         const data = await response.json();
-        setSpot(data);
+        setSpot({ ...data, description: data.description ?? "" });
       } catch (error) {
         console.error(error);
         setLoadError(error.message);
